@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bucket Storage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="bucket-sidebar">
+    <h1>Bucket Storage</h1>
+    <button class="bucket-main-button" id="refreshButton">Perbarui data</button>
+    <nav class="bucket-list" id="bucketList" aria-label="Daftar bucket"></nav>
+    <p class="bucket-total" id="bucketTotal">Total terpakai: 0 B dari 5 bucket</p>
+    <button class="auth-button" id="authButton">Masuk administrator</button>
+  </aside>
+
+  <main class="workspace">
+    <header class="toolbar">
+      <h2 id="activeBucketTitle">bucket-5</h2>
+      <div class="toolbar-actions">
+        <input id="searchInput" type="search" placeholder="Cari nama..." autocomplete="off">
+        <button class="action-button" id="newFolderButton">Folder baru</button>
+        <button class="action-button primary" id="uploadButton">Unggah file</button>
+        <button class="action-button danger" id="deleteBucketButton">Hapus bucket</button>
+        <input id="fileInput" type="file" multiple accept=".pdf,.doc,.docx,.xls,.xlsx,.jpg,.jpeg" hidden>
+      </div>
+    </header>
+
+    <section class="folder-area">
+      <div class="search-message" id="searchMessage">Sertakan file ke sini untuk mengunggah ke bucket-5 /</div>
+      <div class="file-drop-area" id="fileDropArea">
+        <p id="folderMessage">Folder ini kosong. Unggah file atau buat folder baru.</p>
+        <div class="folder-grid" id="folderGrid"></div>
+        <div class="file-grid" id="fileGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="nameDialog">
+    <form id="nameForm">
+      <h3 id="dialogTitle">Buat Folder</h3>
+      <input id="nameInput" type="text" placeholder="Nama..." required maxlength="60">
+      <div class="dialog-actions">
+        <button type="button" class="action-button" id="cancelDialog">Batal</button>
+        <button type="submit" class="action-button primary" id="confirmDialog">Simpan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="authDialog">
+    <form id="authForm">
+      <h3>Login Administrator</h3>
+      <input id="authEmail" type="email" placeholder="Email administrator" required autocomplete="email">
+      <input id="authPassword" type="password" placeholder="Password" required autocomplete="current-password">
+      <div class="dialog-actions">
+        <button type="button" class="action-button" id="cancelAuth">Batal</button>
+        <button type="submit" class="action-button primary">Masuk</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script type="module" src="/script.js"></script>
+</body>
+</html>
